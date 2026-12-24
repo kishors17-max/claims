@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>ClaimEase AI - Choose Claim</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #17233c;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    display: block;
+    text-decoration: none;
+    color: #17233c;
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    border: 2px solid #e2e8f0;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: #4f46e5;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.start {
+    margin-top: 20px;
+    display: inline-block;
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+@media(max-width: 700px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<div class="header">
+
+<h1>
+What type of claim are you filing?
+</h1>
+
+<p>
+Choose the type of insurance claim you want to submit.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<a href="{{ url_for('intake') }}?type=vehicle"
+   class="card">
+
+<div class="icon">
+🚗
+</div>
+
+<h2>
+Vehicle Accident
+</h2>
+
+<p>
+Accident, collision, vehicle damage or theft.
+</p>
+
+<span class="start">
+Start Vehicle Claim →
+</span>
+
+</a>
+
+
+<a href="{{ url_for('intake') }}?type=property"
+   class="card">
+
+<div class="icon">
+🏠
+</div>
+
+<h2>
+Property Damage
+</h2>
+
+<p>
+Damage to your house, apartment or other insured property.
+</p>
+
+<span class="start">
+Start Property Claim →
+</span>
+
+</a>
+
+
+<a href="{{ url_for('intake') }}?type=medical"
+   class="card">
+
+<div class="icon">
+🏥
+</div>
+
+<h2>
+Medical Claim
+</h2>
+
+<p>
+Medical expenses, treatment and hospital-related claims.
+</p>
+
+<span class="start">
+Start Medical Claim →
+</span>
+
+</a>
+
+
+<a href="{{ url_for('intake') }}?type=other"
+   class="card">
+
+<div class="icon">
+📦
+</div>
+
+<h2>
+Other Claim
+</h2>
+
+<p>
+Submit an insurance claim that does not fit the other categories.
+</p>
+
+<span class="start">
+Start Other Claim →
+</span>
+
+</a>
+
+
+</div>
+
+</div>
+
+</body>
+
+</html>

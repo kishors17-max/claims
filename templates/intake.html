@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ClaimEase AI - Claim Intake</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.navbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #64748b;
+}
+
+.progress {
+    max-width: 900px;
+    margin: 30px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.step.active {
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+.circle {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: #e2e8f0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step.active .circle {
+    background: #4f46e5;
+    color: white;
+}
+
+.line {
+    width: 70px;
+    height: 2px;
+    background: #e2e8f0;
+    margin: 0 12px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 330px;
+    gap: 25px;
+}
+
+.chat {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 22px;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    background: #4f46e5;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+
+    margin-right: 12px;
+}
+
+.chat-header h2 {
+    font-size: 19px;
+}
+
+.chat-header small {
+    color: #64748b;
+}
+
+.online {
+    margin-left: auto;
+    color: #16a34a;
+    font-size: 14px;
+}
+
+.chat-body {
+    padding: 35px;
+    min-height: 520px;
+}
+
+.ai-message {
+    background: #f1f5f9;
+    border-radius: 15px;
+
+    padding: 18px 20px;
+
+    max-width: 650px;
+
+    margin-bottom: 25px;
+
+    line-height: 1.6;
+}
+
+.question {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.answer-form {
+    margin-top: 35px;
+}
+
+.answer-form input[type="date"],
+.answer-form input[type="time"],
+.answer-form input[type="text"],
+.answer-form textarea {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.answer-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.answer-form input:focus,
+.answer-form textarea:focus {
+    border-color: #4f46e5;
+}
+
+.continue {
+    margin-top: 15px;
+
+    border: none;
+
+    background: #4f46e5;
+
+    color: white;
+
+    padding: 14px 30px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.continue:hover {
+    background: #3730a3;
+}
+
+.choices {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.choice {
+    border: 2px solid #e2e8f0;
+
+    background: white;
+
+    padding: 15px 35px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.choice:hover {
+    border-color: #4f46e5;
+    color: #4f46e5;
+}
+
+.sidebar {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    height: fit-content;
+}
+
+.sidebar h2 {
+    margin-bottom: 8px;
+}
+
+.claim-type {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.info {
+    padding: 15px 0;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.info strong {
+    display: block;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+    margin-bottom: 5px;
+}
+
+.info span {
+    font-size: 14px;
+}
+
+.help {
+    margin-top: 20px;
+
+    background: #eef2ff;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    color: #475569;
+
+    line-height: 1.5;
+}
+
+@media(max-width:850px) {
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+        ClaimEase AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/claim">
+            Change Claim
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="progress">
+
+    <div class="step active">
+
+        <div class="circle">
+            1
+        </div>
+
+        Claim Details
+
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step">
+
+        <div class="circle">
+            2
+        </div>
+
+        Evidence
+
+    </div>
+
+    <div class="line"></div>
+
+    <div class="step">
+
+        <div class="circle">
+            3
+        </div>
+
+        Review
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+<section class="chat">
+
+
+<div class="chat-header">
+
+    <div class="avatar">
+        AI
+    </div>
+
+    <div>
+
+        <h2>
+            ClaimEase Assistant
+        </h2>
+
+        <small>
+            Vehicle Accident Claim
+        </small>
+
+    </div>
+
+    <div class="online">
+        ● Online
+    </div>
+
+</div>
+
+
+<div class="chat-body">
+
+
+<div class="ai-message">
+
+    Hello! I'm your ClaimEase AI assistant.
+
+    <br><br>
+
+    I'll guide you through your vehicle
+    insurance claim step by step.
+
+</div>
+
+
+<div class="ai-message question">
+
+    {{ question.question }}
+
+</div>
+
+
+<form
+    class="answer-form"
+    method="POST"
+    action="/intake?step={{ step }}"
+>
+
+
+<input
+    type="hidden"
+    name="step"
+    value="{{ step }}"
+>
+
+
+{% if question.type == "choice" %}
+
+    <div class="choices">
+
+        <button
+            class="choice"
+            type="submit"
+            name="answer"
+            value="Yes"
+        >
+            Yes
+        </button>
+
+        <button
+            class="choice"
+            type="submit"
+            name="answer"
+            value="No"
+        >
+            No
+        </button>
+
+        <button
+            class="choice"
+            type="submit"
+            name="answer"
+            value="Not sure"
+        >
+            Not sure
+        </button>
+
+    </div>
+
+
+{% elif question.type == "textarea" %}
+
+    <textarea
+        name="answer"
+        placeholder="{{ question.placeholder }}"
+        required
+    ></textarea>
+
+    <button
+        class="continue"
+        type="submit"
+    >
+        Continue →
+    </button>
+
+
+{% else %}
+
+    <input
+        type="{{ question.type }}"
+        name="answer"
+        placeholder="{{ question.placeholder }}"
+        required
+    >
+
+    <button
+        class="continue"
+        type="submit"
+    >
+        Continue →
+    </button>
+
+{% endif %}
+
+
+</form>
+
+
+</div>
+
+</section>
+
+
+<aside class="sidebar">
+
+<h2>
+    Your Claim
+</h2>
+
+<p class="claim-type">
+    Vehicle Accident
+</p>
+
+
+<div class="info">
+
+<strong>
+    Accident Date
+</strong>
+
+<span>
+    {{ claim.get("date", "Not provided") }}
+</span>
+
+</div>
+
+
+<div class="info">
+
+<strong>
+    Accident Time
+</strong>
+
+<span>
+    {{ claim.get("time", "Not provided") }}
+</span>
+
+</div>
+
+
+<div class="info">
+
+<strong>
+    Location
+</strong>
+
+<span>
+    {{ claim.get("location", "Not provided") }}
+</span>
+
+</div>
+
+
+<div class="info">
+
+<strong>
+    Injuries
+</strong>
+
+<span>
+    {{ claim.get("injury", "Not provided") }}
+</span>
+
+</div>
+
+
+<div class="info">
+
+<strong>
+    Description
+</strong>
+
+<span>
+    {{ claim.get("description", "Not provided") }}
+</span>
+
+</div>
+
+
+<div class="help">
+
+<strong>
+    AI Assistant
+</strong>
+
+<br><br>
+
+I'll ask only the information needed
+to prepare your insurance claim.
+
+</div>
+
+
+</aside>
+
+
+</div>
+
+</body>
+
+</html>
